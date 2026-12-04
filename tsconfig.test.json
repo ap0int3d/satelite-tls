@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "dist-test",
+    "tsBuildInfoFile": "dist-test/.tsbuildinfo"
+  },
+  "include": ["src"],
+  "exclude": []
+}

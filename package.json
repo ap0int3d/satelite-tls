@@ -1,0 +1,36 @@
+{
+  "name": "@satelite/tls",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The module's side of the encrypted link with the core (module integration contract 2.2, §3.6): its key, its certificate from the core, the proof checked, TLS to and from the core, renewal. Framework-free.",
+  "license": "Apache-2.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "default": "./dist/testing.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.test.json && node --test --test-concurrency=1 \"dist-test/**/*.test.js\"",
+    "prepare": "npm run build"
+  },
+  "dependencies": {
+    "@peculiar/x509": "^1.14.3",
+    "@satelite/contract": "github:ap0int3d/satelite-contract#v0.9.0",
+    "undici": "^7.16.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "~6.0.2"
+  }
+}
